@@ -3,3 +3,4 @@ dist
 node_modules
 infra/db_data/
 .env
+.DS_Store
