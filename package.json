@@ -13,16 +13,11 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "infra:start-engine": "podman machine start",
-    "infra:up": "./infra/env-setup.sh && docker-compose -f infra/docker-compose.yml up -d",
-    "infra:down": "docker-compose -f infra/docker-compose.yml down",
-    "infra:logs": "docker-compose -f infra/docker-compose.yml logs -f",
-    "infra:ps": "podman ps",
-    "db:shell": "podman exec -it my_ts_app_db psql -U dev_user -d my_database",
     "migrate:create": "node-pg-migrate create",
-    "migrate:up": "./infra/env-setup.sh && NODE_OPTIONS='--import tsx' node-pg-migrate -m migrations up",
-    "migrate:down": "./infra/env-setup.sh && NODE_OPTIONS='--import tsx' node-pg-migrate -m migrations down",
-    "seed": "tsx seeds/user.seed.ts"
+    "migrate:up": "node -r dotenv/config node_modules/.bin/node-pg-migrate -m migrations up",
+    "migrate:down": "node -r dotenv/config node_modules/.bin/node-pg-migrate -m migrations down",
+    "db:seed": "node --import tsx src/db/seed.ts",
+    "db:reset": "npm run migrate:down && npm run migrate:up && npm run db:seed"
   },
   "imports": {
     "#*": "./src/*"
@@ -34,14 +29,19 @@
     ]
   },
   "dependencies": {
+    "dotenv": "^17.2.3",
     "express": "^5.2.1",
+    "pg": "^8.16.3",
     "zod": "^4.2.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.2",
+    "@faker-js/faker": "^10.1.0",
     "@types/express": "^5.0.6",
     "@types/node": "^25.0.3",
+    "@types/pg": "^8.16.0",
     "eslint": "^9.39.2",
+    "globals": "^16.5.0",
     "husky": "^9.1.7",
     "lint-staged": "^16.2.7",
     "node-pg-migrate": "^8.0.4",
