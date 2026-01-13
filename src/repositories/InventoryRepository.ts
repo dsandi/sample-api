@@ -1,4 +1,6 @@
 import { type PoolClient } from "pg";
+import type { ItemWithCategory, User } from "#models/index.js";
+import pool from "#db/connection.js";
 
 export const InventoryRepository = {
   async createDefaultData(userId: number, client: PoolClient): Promise<void> {
@@ -12,5 +14,12 @@ export const InventoryRepository = {
       "INSERT INTO items (category_id, name, price) VALUES ($1, $2, $3)",
       [categoryId, "Welcome Gift", 0.0],
     );
+  },
+
+  async getAllItems(userId: number): Promise<ItemWithCategory[]> {
+    const { rows } = await pool.query<ItemWithCategory>(
+      "SELECT * FROM inventory",
+    );
+    return rows;
   },
 };
